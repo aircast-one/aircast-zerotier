@@ -1,0 +1,24 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Check that the tag is the version in extension.json
+        run: test "$GITHUB_REF_NAME" = "v$(jq -r .version extension.json)"
+      - run: ./package.sh
+      - run: gh release create "$GITHUB_REF_NAME" dist/zerotier.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

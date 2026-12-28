@@ -1,0 +1,27 @@
+{
+  "id": "@aircast/zerotier",
+  "version": "0.1.0",
+  "name": "ZeroTier",
+  "author": "Aircast",
+  "summary": "Put this drone on your ZeroTier network, next to the cameras and computers already on it.",
+  "category": "Connection",
+  "run": ["aircast-zerotier"],
+  "permissions": ["full"],
+  "packages": ["openssl", "libstdc++6"],
+  "minAircast": "1.1.0",
+  "does": [
+    "Joins the drone to a ZeroTier network by its network ID",
+    "Shows the drone's node ID, so you can approve it in your network",
+    "Shows each network's state and the addresses the drone got"
+  ],
+  "worksWith": [
+    "ZeroTier Central",
+    "Your own ZeroTier controller"
+  ],
+  "without": "The drone is not on your ZeroTier network.",
+  "guide": {
+    "title": "Reach the drone over ZeroTier",
+    "url": "https://aircast.one/docs"
+  },
+  "source": "https://github.com/aircast-one/aircast-zerotier"
+}
