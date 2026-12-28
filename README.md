@@ -2,7 +2,13 @@
 
 The ZeroTier extension: puts a drone on your ZeroTier network, next to the cameras and computers already on it.
 
-It is one of the extensions of [aircastd](https://github.com/aircast-one/aircastd), and reaches drones through the Aircast store. The zip carries ZeroTier's own `zerotier-one` program, because Debian does not have it. The extension starts that program, keeps its identity and networks in `/var/lib/aircast-zerotier/zerotier-one`, and talks to it on `127.0.0.1:9993`. If the program stops, the extension stops too and systemd starts both again.
+![The extension's page: the drone's node ID and the field to join a network](docs/page.png)
+
+[Aircast](https://aircast.one/?utm_source=github&utm_medium=readme&utm_campaign=aircast-zerotier) sends live drone video and telemetry over 4G or Starlink from a Raspberry Pi. The software is free: flash one SD card and fly.
+
+**[Get the free setup guide →](https://aircast.one/docs/start/what-you-need?utm_source=github&utm_medium=readme&utm_campaign=aircast-zerotier)**
+
+The extension reaches drones through the Aircast store. The zip carries ZeroTier's own `zerotier-one` program, because Debian does not have it. The extension starts that program, keeps its identity and networks in `/var/lib/aircast-zerotier/zerotier-one`, and talks to it on `127.0.0.1:9993`. If the program stops, the extension stops too and systemd starts both again.
 
 It serves its API on `/run/aircast-zerotier/api.sock`, and aircastd forwards `/api/v1/extensions/@aircast/zerotier/…` to it:
 
