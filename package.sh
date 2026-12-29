@@ -23,5 +23,5 @@ add arm64 arm64 e6c71707d8db57dd9bc6d6a4d5d5b8343ad244f48ff1ebd288f5f588fbdb10a4
 add armhf arm 305a14c40b7bb5046000d29861b34b53ee201de72c0934e1d91b031ecfd4c5e2
 
 cp build/arm64/usr/share/doc/zerotier-one/copyright build/zip/zerotier-one.copyright
-cp extension.json icon.svg build/zip/
+cp extension.json openapi.json icon.svg build/zip/
 (cd build/zip && zip -q -r ../../dist/zerotier.zip .)
