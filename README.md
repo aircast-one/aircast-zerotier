@@ -37,7 +37,7 @@ just test      # unit tests and lint
 just package   # build dist/zerotier.zip
 ```
 
-`package.sh` downloads the `zerotier-one` package pinned in it, checks its sha256 and takes the program out of it.
+`package.sh` downloads the `zerotier-one` packages pinned in it, checks their sha256 and takes the programs out of them. The zip has the 64-bit programs in `arm64/` and the 32-bit ones in `armhf/`, and a drone gets only its own.
 
 To try it on one drone, send `dist/zerotier.zip` on its **Extensions** page under **Add your own**.
 
