@@ -1,6 +1,6 @@
 {
   "id": "@aircast/zerotier",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "name": "ZeroTier",
   "author": "Aircast",
   "summary": "Put this drone on your ZeroTier network, next to the cameras and computers already on it.",
