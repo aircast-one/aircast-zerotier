@@ -19,10 +19,14 @@ func TestTheManifestIsWhatTheStoreTakes(t *testing.T) {
 		ID, Version, Name, Author, Summary, Category, Without, Source, MinAircast string
 		Run, Permissions, Packages, Does, WorksWith                               []string
 		Guide                                                                     struct{ Title, URL string }
+		Setup                                                                     []struct {
+			Name, Label, Type, Hint, Placeholder string
+			Required                             bool
+		}
 	}
 	decoder := json.NewDecoder(bytes.NewReader(raw))
 	decoder.DisallowUnknownFields()
-	require.NoError(t, decoder.Decode(&m), "no role and no tunnel: aircastd follows one remote access extension, and its tunnel has one fixed interface")
+	require.NoError(t, decoder.Decode(&m), "no role and no tunnel: aircastd needs one fixed interface name, and ZeroTier's are random")
 	for field, value := range map[string]string{
 		"version": m.Version, "name": m.Name, "author": m.Author, "summary": m.Summary, "category": m.Category, "without": m.Without,
 		"does": strings.Join(m.Does, ""), "worksWith": strings.Join(m.WorksWith, ""), "guide": m.Guide.Title,

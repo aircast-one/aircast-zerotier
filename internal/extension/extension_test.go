@@ -193,3 +193,12 @@ func TestThePageSaysSoWhenZeroTierDoesNotAnswer(t *testing.T) {
 	assert.Equal(t, page.Status{Text: "Status unknown", Tone: page.ToneAttention}, p.Status)
 	assert.Equal(t, page.ToneProblem, p.Sections[0].Blocks[0].Tone)
 }
+
+func TestTheNetworkFromTheCardIsJoined(t *testing.T) {
+	h, zt := start(t, token)
+	code, _ := call[api.StatusResponse](t, h, http.MethodPut, "/settings", `{"network":"nonsense"}`)
+	assert.Equal(t, http.StatusBadRequest, code)
+	code, _ = call[api.StatusResponse](t, h, http.MethodPut, "/settings", `{"network":"`+office+`"}`)
+	require.Equal(t, http.StatusOK, code)
+	assert.Contains(t, zt.networks, office)
+}
