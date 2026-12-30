@@ -18,6 +18,9 @@
     "ZeroTier Central",
     "Your own ZeroTier controller"
   ],
+  "setup": [
+    {"name": "network", "label": "Network ID", "placeholder": "8056c2e21c000001", "hint": "The drone joins on first boot. Approve it in your network after that."}
+  ],
   "without": "The drone is not on your ZeroTier network.",
   "guide": {
     "title": "Reach the drone over ZeroTier",

@@ -84,6 +84,7 @@ func (e *Extension) API() (http.Handler, error) {
 	return api.Handler("ZeroTier", []api.Route{
 		{Pattern: "GET /status", Summary: "Node ID and the state of every joined network", Response: Status{}, Handle: e.status},
 		{Pattern: "GET /page", Summary: "Status line and settings page", Response: page.Page{}, Handle: e.page},
+		{Pattern: "PUT /settings", Summary: "Join the network given before the first start", Request: JoinRequest{}, Response: api.StatusResponse{}, Handle: e.join},
 		{Pattern: "POST /networks", Summary: "Join a network by its 16-character ID", Request: JoinRequest{}, Response: api.StatusResponse{}, Handle: e.join},
 		{Pattern: "DELETE /networks", Summary: "Leave a network", Request: LeaveRequest{}, Response: api.StatusResponse{}, Handle: e.leave},
 	})
